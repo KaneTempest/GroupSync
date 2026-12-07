@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroupSync — York University Team Matching &amp; Collaboration</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header id="topbar" class="topbar hidden">
+    <div class="topbar-left">
+      <div class="brand-mark">GS</div>
+      <div>
+        <div class="brand-title">GroupSync</div>
+        <div class="brand-sub">York University &middot; Automated Team Matching</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="latency-badge" class="pill pill-muted" title="Last Controller Operation Time (NFR2: < 2000ms)">Op: 0.0 ms</span>
+      <select id="quick-switch" class="form-control quick-switch" title="Quickly switch demo accounts"></select>
+      <span id="user-badge" class="pill pill-role"></span>
+      <button id="reset-demo-btn" class="btn btn-outline btn-sm" title="Reset localStorage to fresh ITEC 4010 seed data">Reset Demo</button>
+      <button id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Main Mount Points for EBC Boundary Views -->
+  <main class="container">
+    <section id="login-view"></section>
+    <section id="student-view" class="hidden"></section>
+    <section id="instructor-view" class="hidden"></section>
+  </main>
+
+  <!-- Config -->
+  <script src="js/config/constants.js"></script>
+
+  <!-- Entities (DDR 1 & DDR 2) -->
+  <script src="js/entities/User.js"></script>
+  <script src="js/entities/StudentProfile.js"></script>
+  <script src="js/entities/Course.js"></script>
+  <script src="js/entities/Team.js"></script>
+  <script src="js/entities/Task.js"></script>
+  <script src="js/entities/IssueReport.js"></script>
+
+  <!-- Data & Persistence -->
+  <script src="js/data/seedData.js"></script>
+  <script src="js/data/store.js"></script>
+
+  <!-- Simulated External Services -->
+  <script src="js/services/SSOService.js"></script>
+  <script src="js/services/EmailService.js"></script>
+  <script src="js/services/BackupService.js"></script>
+
+  <!-- Controllers (DDR 1) -->
+  <script src="js/controllers/AuthenticateController.js"></script>
+  <script src="js/controllers/CourseController.js"></script>
+  <script src="js/controllers/MatchingController.js"></script>
+  <script src="js/controllers/CollaborationController.js"></script>
+
+  <!-- Boundaries (DDR 1) -->
+  <script src="js/boundaries/uiUtils.js"></script>
+  <script src="js/boundaries/LoginUI.js"></script>
+  <script src="js/boundaries/StudentUI.js"></script>
+  <script src="js/boundaries/InstructorUI.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
